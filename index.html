@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PalettePulse — Color palettes, fast</title>
+  <meta name="description" content="PalettePulse — generate, tweak, and save color palettes (localStorage).">
+  <style>
+    /* Minimal, modern styling */
+    :root{
+      --bg:#0f1720; --card:#0b1220; --muted:#94a3b8; --accent:#7c5cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#08101a);color:#e6eef8}
+    .wrap{max-width:980px;margin:36px auto;padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    h1{font-size:20px;margin:0}
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type="text"]{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;color:inherit;min-width:120px}
+    button{background:linear-gradient(90deg,var(--accent),#4cc7ff);border:none;color:#06102a;padding:10px 12px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(124,92,255,0.16)}
+    button.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(255,255,255,0.03)}
+    main{margin-top:20px;display:grid;grid-template-columns:1fr 300px;gap:20px}
+    .palette{display:flex;gap:8px;border-radius:12px;overflow:hidden;background:#071018;padding:10px}
+    .swatch{flex:1;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;padding:12px 10px;cursor:pointer;user-select:none}
+    .swatch .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+    .muted{color:var(--muted)}
+    .saved{background:var(--card);padding:12px;border-radius:12px;max-height:540px;overflow:auto}
+    .saved-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .saved-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .mini-palette{display:flex;gap:4px;flex:1}
+    .mini-swatch{width:28px;height:28px;border-radius:6px}
+    .actions{display:flex;flex-direction:column;gap:8px}
+    .small{padding:6px 8px;border-radius:8px;font-size:13px}
+    .toast{position:fixed;right:20px;bottom:20px;background:#e6f5ff;color:#012233;padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(2,6,23,0.6);display:none}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:860px){main{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>PalettePulse</h1>
+        <div class="muted">Generate, tweak, save palettes — client only</div>
+      </div>
+      <div class="controls">
+        <input id="seedInput" type="text" placeholder="#6f5cff or 'random'">
+        <button id="generateBtn">Generate</button>
+        <button id="saveBtn" class="ghost">Save</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="palette" id="palette">
+          <!-- swatches inserted by JS -->
+          <!-- placeholder -->
+          <div class="swatch" data-index="0" style="background:#111"></div>
+          <div class="swatch" data-index="1" style="background:#222"></div>
+          <div class="swatch" data-index="2" style="background:#333"></div>
+          <div class="swatch" data-index="3" style="background:#444"></div>
+          <div class="swatch" data-index="4" style="background:#555"></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+          <div class="muted">Tip: click a swatch to copy hex. Click lock icon to preserve color during randomize.</div>
+        </div>
+      </section>
+
+      <aside class="saved">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Saved Palettes</strong>
+          <div class="muted small">local only</div>
+        </div>
+
+        <div class="saved-list" id="savedList">
+          <!-- saved palettes will be inserted here -->
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built with ❤️ — open, small, and shareable.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
